@@ -1,0 +1,43 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LUXORA — Account</title>
+<style>
+:root{--ink:#101010;--gold:#C6A56B;--ivory:#F5F1E8;--beige:#D9CCBA}*{box-sizing:border-box;margin:0}
+body{font-family:Inter,Tajawal,sans-serif;background:var(--ivory);color:#333;font-size:14px}[dir=rtl] body{font-family:Tajawal,sans-serif}
+header{background:var(--ink);padding:14px 5%;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.logo{font-family:Georgia,serif;letter-spacing:.3em;color:var(--gold);font-size:22px;margin-inline-end:auto;text-decoration:none}
+button{cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--ink);padding:6px 12px;border-radius:3px}button.g{background:none;color:#555;border-color:#aaa}header button{background:none;color:#ddd}
+main{padding:24px 5%;max-width:1000px;margin:auto}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tabs button.on{background:var(--gold)}.tabs button{background:none;color:#333}
+.card{background:#fff;border:1px solid var(--beige);padding:14px;margin-bottom:10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.st{font-size:12px;padding:2px 8px;border:1px solid var(--gold);color:#9a7b3f}input,select,textarea{width:100%;padding:8px;border:1px solid var(--beige);margin:4px 0 10px;font-size:14px}
+.meta{color:#888;font-size:13px}.err{color:#b3261e}.new{border-inline-start:3px solid var(--gold)}dialog{border:0;padding:20px;max-width:420px;width:92%;background:var(--ivory)}dialog::backdrop{background:rgba(0,0,0,.6)}
+</style></head><body>
+<header><a class="logo" href="index.html">LUXORA</a><button id="lg"></button><button id="out"></button></header>
+<main><div class="tabs" id="tabs"></div><div id="v"></div></main><dialog id="d"></dialog>
+<script>
+const L={en:{lang:'العربية',out:'Logout',bk:'My Bookings',fv:'Favorites',nt:'Notifications',pf:'Profile',none:'Nothing here yet.',cancel:'Cancel booking',review:'Review',sure:'Cancel this booking?',days:'days',total:'Total',name:'Full name',phone:'Saudi phone',save:'Save',oldp:'Current password',newp:'New password (8+)',chg:'Change password',done:'Saved.',rate:'Rating',txt:'Your review',send:'Submit',close:'Close',thanks:'Thank you for your review!',book:'Book',email:'Email',up:'Upcoming',past:'Past',canc:'Cancelled',st:{pending:'Pending',confirmed:'Confirmed',rejected:'Rejected',cancelled:'Cancelled',completed:'Completed'},sar:'SAR'},
+ar:{lang:'English',out:'خروج',bk:'حجوزاتي',fv:'المفضلة',nt:'الإشعارات',pf:'الملف الشخصي',none:'لا يوجد شيء بعد.',cancel:'إلغاء الحجز',review:'تقييم',sure:'إلغاء هذا الحجز؟',days:'أيام',total:'الإجمالي',name:'الاسم الكامل',phone:'الجوال السعودي',save:'حفظ',oldp:'كلمة المرور الحالية',newp:'كلمة مرور جديدة (8+)',chg:'تغيير كلمة المرور',done:'تم الحفظ.',rate:'التقييم',txt:'تقييمك',send:'إرسال',close:'إغلاق',thanks:'شكراً على تقييمك!',book:'احجز',email:'البريد الإلكتروني',up:'القادمة',past:'السابقة',canc:'الملغاة',st:{pending:'قيد المراجعة',confirmed:'مؤكدة',rejected:'مرفوضة',cancelled:'ملغاة',completed:'مكتملة'},sar:'ريال سعودي'}};
+let lang=localStorage.lang||'en',tok=localStorage.tok||'',tab='bk';const $=s=>document.querySelector(s),t=k=>L[lang][k];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(!tok)location.href='index.html';
+async function api(p,o={}){const r=await fetch('/api'+p,{...o,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok}});const j=await r.json().catch(()=>({}));if(r.status===401){localStorage.removeItem('tok');location.href='index.html'}if(!r.ok)throw new Error(j.error||r.status);return j}
+const money=n=>new Intl.NumberFormat(lang==='ar'?'ar-SA':'en-US').format(Math.round(n))+' '+t('sar');
+function head(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('#lg').textContent=t('lang');$('#out').textContent=t('out');
+ $('#tabs').innerHTML=['bk','fv','nt','pf'].map(k=>`<button class="${k===tab?'on':''}" data-t="${k}">${t(k)}</button>`).join('')}
+async function view(){head();const v=$('#v');v.innerHTML='…';try{
+ if(tab==='bk'){const b=await api('/bookings/mine'),today=new Date().toISOString().slice(0,10);
+  const grp=[[t('up'),b.filter(x=>['pending','confirmed'].includes(x.status)&&x.end_date>=today)],[t('past'),b.filter(x=>['completed','rejected'].includes(x.status)||(x.status==='confirmed'&&x.end_date<today))],[t('canc'),b.filter(x=>x.status==='cancelled')]];
+  v.innerHTML=b.length?grp.map(([h,a])=>a.length?`<h3>${h}</h3><br>`+a.map(x=>`<div class="card"><div class="row"><b>${esc(x.model)} · ${esc(x.ref)}</b><span class="st">${t('st')[x.status]}</span></div><div class="meta">${x.start_date} → ${x.end_date} · ${x.days} ${t('days')} · ${t('total')}: ${money(x.total)}</div><p style="margin-top:8px">${['pending','confirmed'].includes(x.status)?`<button class="g" data-c="${x.id}">${t('cancel')}</button>`:''}${x.status==='completed'?`<button data-r="${x.id}">${t('review')}</button>`:''}</p></div>`).join('')+'<br>':'').join(''):t('none')}
+ if(tab==='fv'){const f=await api('/favorites');v.innerHTML=f.length?f.map(c=>`<div class="card row"><span><b>${esc(c.brand)} ${esc(c.model)}</b> <span class="meta">${c.year} · ${money(c.daily_price)}</span></span><span><a href="index.html"><button>${t('book')}</button></a> <button class="g" data-f="${c.id}">✕</button></span></div>`).join(''):t('none')}
+ if(tab==='nt'){const n=await api('/notifications');v.innerHTML=n.length?n.map(x=>`<div class="card ${x.is_read?'':'new'}">${esc(lang==='ar'?x.title_ar:x.title_en)}<div class="meta">${x.created_at}</div></div>`).join(''):t('none');api('/notifications/read',{method:'POST'}).catch(()=>{})}
+ if(tab==='pf'){const u=await api('/me');v.innerHTML=`<div class="card"><div class="meta">${t('email')}: ${esc(u.email)}</div><label>${t('name')}</label><input id="pn" value="${esc(u.full_name)}"><label>${t('phone')}</label><input id="pp" value="${esc(u.phone)}"><button id="ps">${t('save')}</button></div>
+  <div class="card"><label>${t('oldp')}</label><input id="o" type="password"><label>${t('newp')}</label><input id="n" type="password"><button id="pc">${t('chg')}</button></div><div id="m" class="err"></div>`;
+  const msg=(x,ok)=>{$('#m').style.color=ok?'#2e7d32':'#b3261e';$('#m').textContent=x};
+  $('#ps').onclick=()=>api('/me',{method:'PUT',body:JSON.stringify({full_name:$('#pn').value,phone:$('#pp').value})}).then(()=>msg(t('done'),1)).catch(e=>msg(e.message));
+  $('#pc').onclick=()=>api('/me/password',{method:'PUT',body:JSON.stringify({old_password:$('#o').value,new_password:$('#n').value})}).then(()=>{$('#o').value=$('#n').value='';msg(t('done'),1)}).catch(e=>msg(e.message))}
+ }catch(e){v.innerHTML='<p class="err">'+esc(e.message)+'</p>'}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){tab=b.dataset.t;view()}
+ if(b.dataset.c&&confirm(t('sure'))){try{await api('/bookings/'+b.dataset.c+'/cancel',{method:'POST'})}catch(x){alert(x.message)}view()}
+ if(b.dataset.f){await api('/favorites/'+b.dataset.f,{method:'DELETE'});view()}
+ if(b.dataset.r){const d=$('#d');d.innerHTML=`<h3>${t('review')}</h3><label>${t('rate')}</label><select id="rt">${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select><label>${t('txt')}</label><textarea id="rb" rows="4"></textarea><div class="err" id="re"></div><button id="rs">${t('send')}</button> <button class="g" onclick="$('#d').close()">${t('close')}</button>`;
+  $('#rs').onclick=async()=>{try{await api('/reviews',{method:'POST',body:JSON.stringify({booking_id:+b.dataset.r,rating:+$('#rt').value,body:$('#rb').value})});d.close();alert(t('thanks'))}catch(x){$('#re').textContent=x.message}};d.showModal()}});
+$('#lg').onclick=()=>{lang=lang==='en'?'ar':'en';localStorage.lang=lang;view()};$('#out').onclick=()=>{localStorage.removeItem('tok');location.href='index.html'};view();
+</script></body></html>

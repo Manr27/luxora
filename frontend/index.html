@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUXORA — Drive the Extraordinary</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23101010'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='%23C6A56B' font-family='serif'>L</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101010;--char:#1c1c1c;--gold:#C6A56B;--ivory:#F5F1E8;--beige:#D9CCBA;--gray:#8b8b8b;--dk:#333}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,Tajawal,sans-serif;background:var(--ivory);color:var(--dk);line-height:1.6}
+[dir=rtl] body,[dir=rtl] input,[dir=rtl] select,[dir=rtl] button{font-family:Tajawal,sans-serif}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond','Tajawal',serif;font-weight:600}
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;display:flex;align-items:center;gap:20px;padding:14px 5%;flex-wrap:wrap}
+.logo{font-size:26px;letter-spacing:.3em;color:var(--gold);margin-inline-end:auto}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#ddd;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
+button,.btn{cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--ink);padding:10px 18px;font-size:14px;font-weight:500;border-radius:3px}
+button.ghost{background:transparent;color:inherit}button.sm{padding:6px 12px;font-size:13px}
+.hero{background:linear-gradient(rgba(16,16,16,.55),rgba(16,16,16,.9)),radial-gradient(ellipse at 70% 20%,#3a2f1c,#101010);color:#fff;padding:90px 5% 60px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,64px);max-width:800px;margin:0 auto 12px}.hero p{color:#ccc;max-width:620px;margin:0 auto 28px}
+.search{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:900px;margin:30px auto 0;background:var(--char);padding:16px;border:1px solid #444;text-align:start}
+label{font-size:12px;color:var(--gray);display:block}input,select,textarea{width:100%;padding:9px;border:1px solid var(--beige);background:#fff;font-size:14px;border-radius:3px}
+section{padding:60px 5%}h2{font-size:34px;margin-bottom:6px}.sub{color:var(--gray);margin-bottom:24px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--beige)}.img{height:160px;background:linear-gradient(135deg,#1c1c1c,#3a3a3a);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.15em}
+.card .b{padding:14px}.card h3{font-size:22px}.meta{font-size:13px;color:var(--gray)}.price{color:#9a7b3f;font-weight:600;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;padding:2px 8px;border:1px solid var(--gold);color:#9a7b3f}
+.dark{background:var(--ink);color:#fff}.dark .sub{color:#aaa}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tile{padding:26px;border:1px solid #444;background:var(--char);cursor:pointer}.tile:hover{border-color:var(--gold)}.tile h3{color:var(--gold);font-size:24px}
+.otile{padding:26px;background:#fff;border:1px solid var(--beige)}
+dialog{border:0;padding:24px;max-width:520px;width:92%;background:var(--ivory)}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .f{display:grid;gap:10px;margin-top:12px}.sum{background:#fff;border:1px solid var(--beige);padding:12px;font-size:14px}.sum div{display:flex;justify-content:space-between}
+.tot{font-weight:700;border-top:1px solid var(--beige);margin-top:6px;padding-top:6px}
+#toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(-50%);background:var(--ink);color:var(--gold);padding:12px 20px;display:none;z-index:50;border:1px solid var(--gold)}
+footer{background:var(--ink);color:#aaa;padding:40px 5%;text-align:center;font-size:13px}footer .logo{display:block;margin-bottom:8px}
+.wa{position:fixed;bottom:20px;inset-inline-end:20px;background:#25d366;color:#fff;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:24px;z-index:30}
+.err{color:#b3261e;font-size:13px}.demo{background:var(--gold);color:var(--ink);text-align:center;font-size:13px;padding:6px;display:none}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px;margin:6px 0 12px}.cal span{padding:4px 0;background:#fff}.cal .x{background:#e9c9c5;color:#8a2a22;text-decoration:line-through}table.cmp{width:100%;font-size:13px;border-collapse:collapse}.cmp td,.cmp th{border-bottom:1px solid var(--beige);padding:5px;text-align:start}dialog.wide{max-width:760px}</style></head><body>
+<div class="demo" id="demoBar"></div>
+<header><div class="logo">LUXORA</div>
+<nav><a href="tools.html" data-i="nTools"></a><a href="info.html" data-i="nFaq"></a><a href="#cars" data-i="nCars"></a><a href="#cities" data-i="nCities"></a><a href="#occ" data-i="nOcc"></a><a href="#contact" data-i="nContact"></a></nav>
+<button class="ghost sm" id="langBtn"></button><button class="ghost sm" id="favBtn"></button><button class="ghost sm" id="cmpBtn"></button><button class="ghost sm" id="accBtn"></button><button class="sm" id="authBtn"></button></header>
+
+<div class="hero"><h1 data-i="h1"></h1><p data-i="h2"></p>
+<a class="btn" href="#cars" data-i="explore"></a>
+<div class="search">
+<div><label data-i="city"></label><select id="hCity"></select></div>
+<div><label data-i="from"></label><input type="date" id="hFrom"></div>
+<div><label data-i="to"></label><input type="date" id="hTo"></div>
+<div><label data-i="cat"></label><select id="hCat"></select></div>
+<div style="align-self:end"><button style="width:100%" id="hGo" data-i="search"></button></div></div></div>
+
+<section id="cars"><h2 data-i="nCars"></h2><div class="sub" id="count"></div>
+<div class="filters">
+<input id="fQ" data-ph="phSearch"><select id="fCity"></select><select id="fCat"></select><select id="fBrand"></select>
+<input id="fMax" type="number" min="0" data-ph="phMax"><select id="fSort"></select><button class="ghost" id="fClear" data-i="clear"></button></div>
+<div class="grid" id="grid"></div><p id="empty" class="sub" style="display:none;margin-top:20px" data-i="empty"></p>
+<p style="text-align:center;margin-top:24px"><button id="more" data-i="more"></button></p></section>
+
+<section id="cats"><h2 data-i="catH"></h2><div class="sub" data-i="catSub"></div><div class="tiles" id="catTiles"></div></section>
+<section class="dark" id="cities"><h2 data-i="nCities"></h2><div class="sub" data-i="citiesSub"></div><div class="tiles" id="cityTiles"></div></section>
+<section id="occ"><h2 data-i="occH"></h2><div class="sub" data-i="occSub"></div><div class="tiles" id="occTiles"></div></section>
+<section class="dark" id="audi"><h2 data-i="audiH"></h2><div class="sub">Audi RS7 · RS Q8 · A8 L · R8 · e-tron GT</div><p style="max-width:560px;margin-bottom:18px;color:#ccc" data-i="audiP"></p><button id="audiBtn" data-i="audiBtn"></button></section>
+<section id="reviews"><h2 data-i="revH"></h2><div class="sub" data-i="revSub"></div><div class="grid" id="revGrid"></div></section>
+<section class="dark" id="contact"><h2 data-i="nContact"></h2><p class="sub" data-i="contactSub"></p><form id="cf" style="display:grid;gap:10px;max-width:480px;margin:0 0 16px"><input name="name" data-ph="name" required><input name="email" type="email" data-ph="email" required><textarea name="message" rows="3" data-ph="msgPh" required style="width:100%;padding:9px"></textarea><button data-i="send"></button></form>
+<form id="nf" style="display:flex;gap:8px;max-width:480px;margin-bottom:16px"><input name="email" type="email" data-ph="email" required><button data-i="subscribe"></button></form>
+<a class="btn" href="https://wa.me/966500000000" target="_blank" rel="noopener">WhatsApp</a></section>
+<footer><span class="logo">LUXORA</span><span data-i="tag"></span><br><span data-i="disc"></span></footer>
+<a class="wa" href="https://wa.me/966500000000" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+<div id="toast"></div>
+<dialog id="dlg"></dialog>
+
+<script>
+const API='/api';
+const L={en:{nCars:'Explore Cars',nCities:'Cities',nOcc:'Special Occasions',nContact:'Contact',h1:'Experience Luxury Beyond the Ordinary.',h2:'A curated collection of luxury vehicles for rent across Saudi Arabia.',explore:'Explore Collection',city:'City',from:'Pickup Date',to:'Return Date',cat:'Category',search:'Search Cars',all:'All',allCities:'All cities',allCats:'All categories',allBrands:'All brands',phSearch:'Search brand or model',phMax:'Max SAR / day',clear:'Clear filters',empty:'No cars match your filters.',more:'Load more',details:'Book Now',sar:'SAR',day:'/ day',seats:'seats',auto:'Automatic',avail:'Available',matches:'matching cars',citiesSub:'Choose a city to see its available cars.',occH:'Make Every Moment Extraordinary.',occSub:'Add an occasion package when you book.',contactSub:'Questions, VIP arrangements or custom requests — message us.',tag:'Drive the Extraordinary.',send:'Send message',subscribe:'Subscribe',msgPh:'Your message',sent:'Thank you — we received it.',nTools:'Calculator & Concierge',catH:'Explore by Category',catSub:'Choose a category to filter the collection.',audiH:'Precision Meets Prestige.',audiP:'Audi sedans, SUVs, performance cars and electric models — all in the main catalog with every filter, comparison and booking feature.',audiBtn:'Explore Audi Collection',revH:'What our customers say',revSub:'Reviews from completed bookings.',occHint:'Choose this occasion package in the booking form.',k_color:'Colors',k_flower:'Flowers',k_ribbon:'Ribbons',k_decor:'Decorations',makeSpecial:'Make It Special',noReviews:'No reviews yet.',stars:'stars',nFaq:'FAQ',compare:'Compare',account:'My account',view2:'Details',unavail:'Car is not available on those dates.',legend:'Struck-through days are unavailable',maxCmp:'You can compare up to 3 cars.',remove:'Remove',cmpEmpty:'Select cars with ⇄ to compare.',fHp:'Horsepower',fEng:'Engine',fTr:'Transmission',fFuel:'Fuel',fCtry:'Country',fCity:'City',fCat:'Category',fYear:'Year',fKm:'Mileage',fDay:'Daily',fWeek:'Weekly',fMonth:'Monthly',fSeats:'Seats',disc:'Demo project with fictional sample inventory.',login:'Login',logout:'Logout',register:'Register',favs:'Favorites',lang:'العربية',pickup:'Pickup',ret:'Return',pkg:'Occasion package',none:'None',svc:'Additional services',promo:'Promo code',msg:'Personal message (optional)',days:'Days',rental:'Rental',extras:'Extras',disc2:'Discount',vat:'VAT 15%',total:'Total',submit:'Submit booking request',cancel:'Close',name:'Full name',email:'Email',phone:'Saudi phone (05XXXXXXXX)',pass:'Password (8+)',needLogin:'Please log in to book.',okBook:'Booking submitted — status: pending review. Ref:',demoOnly:'Demo mode: start the backend to submit real bookings.',pickDates:'Choose valid dates.',demoBar:'Demo mode — backend not reachable. Showing sample data; bookings disabled.',sortPop:'Most popular',sortLo:'Price: low to high',sortHi:'Price: high to low',sortNew:'Newest',noFav:'No favorites yet.',wedding:'Wedding',graduation:'Graduation',engagement:'Engagement',birthday:'Birthday',vip:'VIP & Chauffeur',cars:'cars',view:'View cars'},
+ar:{nCars:'استكشف السيارات',nCities:'المدن',nOcc:'المناسبات',nContact:'تواصل معنا',h1:'تجربة فاخرة تتجاوز التوقعات.',h2:'مجموعة مختارة من السيارات الفاخرة المتاحة للإيجار في مختلف مدن المملكة.',explore:'استكشف السيارات',city:'المدينة',from:'تاريخ الاستلام',to:'تاريخ الإرجاع',cat:'فئة السيارة',search:'ابحث عن سيارة',all:'الكل',allCities:'كل المدن',allCats:'كل الفئات',allBrands:'كل الماركات',phSearch:'ابحث عن ماركة أو موديل',phMax:'أقصى سعر / يوم',clear:'مسح الفلاتر',empty:'لا توجد سيارات مطابقة.',more:'عرض المزيد',details:'احجز الآن',sar:'ريال سعودي',day:'/ يوم',seats:'مقاعد',auto:'أوتوماتيك',avail:'متاحة',matches:'سيارة مطابقة',citiesSub:'اختر مدينة لعرض السيارات المتاحة فيها.',occH:'اجعل كل لحظة استثنائية.',occSub:'أضف باقة مناسبة عند الحجز.',contactSub:'للاستفسارات والترتيبات الخاصة وطلبات VIP — راسلنا.',tag:'عِش تجربة استثنائية.',send:'إرسال',subscribe:'اشترك',msgPh:'رسالتك',sent:'شكراً — تم الاستلام.',nTools:'الحاسبة وخدمة الكونسيرج',catH:'استكشف حسب الفئة',catSub:'اختر فئة لتصفية المجموعة.',audiH:'حيث تلتقي الدقة بالفخامة.',audiP:'سيدان وSUV وسيارات أداء وموديلات كهربائية من أودي — ضمن الكتالوج الرئيسي بكل الفلاتر والمقارنة والحجز.',audiBtn:'استكشف مجموعة أودي',revH:'آراء عملائنا',revSub:'تقييمات من حجوزات مكتملة.',occHint:'اختر باقة هذه المناسبة في نموذج الحجز.',k_color:'الألوان',k_flower:'الزهور',k_ribbon:'الأشرطة',k_decor:'التزيين',makeSpecial:'اجعلها مناسبة استثنائية',noReviews:'لا توجد تقييمات بعد.',stars:'نجوم',nFaq:'الأسئلة الشائعة',compare:'مقارنة',account:'حسابي',view2:'التفاصيل',unavail:'السيارة غير متاحة في هذه التواريخ.',legend:'الأيام المشطوبة غير متاحة',maxCmp:'يمكنك مقارنة 3 سيارات كحد أقصى.',remove:'إزالة',cmpEmpty:'اختر سيارات بزر ⇄ للمقارنة.',fHp:'القوة (حصان)',fEng:'المحرك',fTr:'ناقل الحركة',fFuel:'الوقود',fCtry:'بلد المنشأ',fCity:'المدينة',fCat:'الفئة',fYear:'السنة',fKm:'الممشى',fDay:'يومي',fWeek:'أسبوعي',fMonth:'شهري',fSeats:'المقاعد',disc:'مشروع تجريبي ببيانات سيارات وهمية.',login:'دخول',logout:'خروج',register:'تسجيل',favs:'المفضلة',lang:'English',pickup:'الاستلام',ret:'الإرجاع',pkg:'باقة المناسبة',none:'بدون',svc:'خدمات إضافية',promo:'رمز الخصم',msg:'رسالة شخصية (اختياري)',days:'الأيام',rental:'الإيجار',extras:'الإضافات',disc2:'الخصم',vat:'ضريبة 15%',total:'الإجمالي',submit:'إرسال طلب الحجز',cancel:'إغلاق',name:'الاسم الكامل',email:'البريد الإلكتروني',phone:'جوال سعودي (05XXXXXXXX)',pass:'كلمة المرور (8+)',needLogin:'يرجى تسجيل الدخول للحجز.',okBook:'تم إرسال الحجز — الحالة: قيد المراجعة. المرجع:',demoOnly:'وضع تجريبي: شغّل الخادم لإرسال حجوزات حقيقية.',pickDates:'اختر تواريخ صحيحة.',demoBar:'وضع تجريبي — الخادم غير متصل. بيانات نموذجية والحجز معطّل.',sortPop:'الأكثر شعبية',sortLo:'السعر: من الأقل',sortHi:'السعر: من الأعلى',sortNew:'الأحدث',noFav:'لا توجد مفضلة.',wedding:'الزفاف',graduation:'التخرج',engagement:'الخطوبة',birthday:'عيد الميلاد',vip:'VIP وسائق',cars:'سيارة',view:'عرض السيارات'}};
+const CAT_AR={sedans:'سيدان فاخرة',suvs:'سيارات SUV',sports:'سيارات رياضية',supercars:'سوبر كار',coupes:'كوبيه فاخرة',convertibles:'سيارات مكشوفة',limousines:'ليموزين',electric:'سيارات كهربائية فاخرة'};
+// Demo fallback (only used when the API is unreachable)
+const DEMO={cities:[['riyadh','Riyadh','الرياض'],['jeddah','Jeddah','جدة'],['makkah','Makkah','مكة المكرمة'],['madinah','Madinah','المدينة المنورة'],['dammam','Dammam','الدمام'],['khobar','Al Khobar','الخبر'],['abha','Abha','أبها'],['taif','Taif','الطائف']].map(([slug,name_en,name_ar])=>({slug,name_en,name_ar})),
+categories:[['sedans','Luxury Sedans'],['suvs','Luxury SUVs'],['sports','Sports Cars'],['supercars','Supercars'],['coupes','Luxury Coupes'],['convertibles','Convertibles'],['limousines','Limousines'],['electric','Electric Luxury Cars']].map(([slug,name_en])=>({slug,name_en,name_ar:CAT_AR[slug]})),
+brands:['Audi','Mercedes-Benz','BMW','Porsche','Rolls-Royce','Bentley','Ferrari','Lamborghini'].map(name=>({name})),services:[],packages:[],
+cars:[['Audi','RS7 Sportback',2025,'sports','riyadh','🇩🇪',1450,9000,32000,5,18500],['Audi','A8 L',2024,'sedans','jeddah','🇩🇪',1100,7000,25000,5,22000],['Audi','RS Q8',2025,'suvs','riyadh','🇩🇪',1500,9500,34000,5,9000],['Audi','e-tron GT',2024,'electric','dammam','🇩🇪',1300,8200,29000,4,12000],['Audi','R8',2023,'sports','makkah','🇩🇪',2200,14000,50000,2,15000],['Mercedes-Benz','S-Class',2025,'sedans','riyadh','🇩🇪',1600,10000,36000,5,8000],['Porsche','911 Turbo',2024,'sports','jeddah','🇩🇪',2400,15000,54000,4,11000],['Rolls-Royce','Cullinan',2024,'suvs','madinah','🇬🇧',4200,27000,95000,5,6000],['Ferrari','296 GTB',2024,'supercars','riyadh','🇮🇹',4800,31000,110000,2,5000],['Lamborghini','Huracán',2023,'supercars','jeddah','🇮🇹',4500,29000,100000,2,9500]].map((c,i)=>({id:i+1,brand:c[0],model:c[1],year:c[2],cc:c[3],cs:c[4],flag:c[5],daily_price:c[6],weekly_price:c[7],monthly_price:c[8],seats:c[9],mileage:c[10],popularity:50-i}))};
+let lang=localStorage.lang||'en',tok=localStorage.tok||'',demo=false,lk=DEMO,cars=[],page=1,total=0,favs=JSON.parse(localStorage.favs||'[]'),userName=localStorage.un||'';
+const $=s=>document.querySelector(s),t=k=>L[lang][k]||k;
+const nm=o=>lang==='ar'&&o.name_ar?o.name_ar:o.name_en;
+const sar=n=>new Intl.NumberFormat(lang==='ar'?'ar-SA':'en-US').format(Math.round(n))+' '+t('sar');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error');return j}
+const opts=(arr,first,val,lab)=>`<option value="">${first}</option>`+arr.map(x=>`<option value="${esc(val(x))}">${esc(lab(x))}</option>`).join('');
+function renderStatic(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ $('#langBtn').textContent=t('lang');$('#favBtn').textContent='♥ '+t('favs')+' ('+favs.length+')';$('#cmpBtn').textContent='⇄ '+t('compare')+' ('+cmp.length+')';$('#accBtn').textContent=t('account');$('#accBtn').style.display=tok?'':'none';
+ $('#authBtn').textContent=tok?t('logout')+' ('+esc(userName)+')':t('login');
+ const keep=['hCity','fCity','hCat','fCat','fBrand','fSort'].map(i=>$('#'+i).value);
+ $('#hCity').innerHTML=opts(lk.cities,t('allCities'),x=>x.slug,nm);$('#fCity').innerHTML=$('#hCity').innerHTML;
+ $('#hCat').innerHTML=opts(lk.categories,t('allCats'),x=>x.slug,nm);$('#fCat').innerHTML=$('#hCat').innerHTML;
+ $('#fBrand').innerHTML=opts(lk.brands,t('allBrands'),x=>x.name,x=>x.name);
+ $('#fSort').innerHTML=[['',t('sortPop')],['price_asc',t('sortLo')],['price_desc',t('sortHi')],['newest',t('sortNew')]].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+ ['hCity','fCity','hCat','fCat','fBrand','fSort'].forEach((i,n)=>$('#'+i).value=keep[n]);
+ $('#cityTiles').innerHTML=lk.cities.map(c=>`<div class="tile" data-city="${c.slug}"><h3>${esc(nm(c))}</h3><span class="meta">${c.n!=null?c.n+' '+t('cars')+' · ':''}${t('view')} →</span></div>`).join('');
+ $('#occTiles').innerHTML=['wedding','graduation','engagement','birthday','vip'].map(o=>`<div class="otile" data-occ style="cursor:pointer"><h3>${t(o)}</h3><span class="meta">${t('makeSpecial')} →</span></div>`).join('');
+ $('#catTiles').innerHTML=lk.categories.map(c=>`<div class="tile" data-cat="${c.slug}"><h3>${esc(nm(c))}</h3><span class="meta">${t('view')} →</span></div>`).join('');
+ $('#demoBar').style.display=demo?'block':'none';$('#demoBar').textContent=t('demoBar');
+}
+function demoFilter(){const v=id=>$('#'+id).value,q=v('fQ').toLowerCase(),mx=+v('fMax');
+ let r=DEMO.cars.filter(c=>(!v('fCity')||c.cs===v('fCity'))&&(!v('fCat')||c.cc===v('fCat'))&&(!v('fBrand')||c.brand===v('fBrand'))&&(!mx||c.daily_price<=mx)&&(!q||(c.brand+' '+c.model).toLowerCase().includes(q)));
+ const s=v('fSort');r.sort((a,b)=>s==='price_asc'?a.daily_price-b.daily_price:s==='price_desc'?b.daily_price-a.daily_price:s==='newest'?b.year-a.year:b.popularity-a.popularity);return r}
+async function load(reset=true){
+ if(reset){page=1;cars=[]}
+ if(demo){cars=demoFilter();total=cars.length;$('#more').style.display='none'}
+ else{const p=new URLSearchParams({page,sort:$('#fSort').value});
+  [['q','fQ'],['city','fCity'],['category','fCat'],['brand','fBrand'],['max_price','fMax'],['from','hFrom'],['to','hTo']].forEach(([k,i])=>{if($('#'+i).value)p.set(k,$('#'+i).value)});
+  const d=await api('/cars?'+p);cars=reset?d.cars:cars.concat(d.cars);total=d.total;$('#more').style.display=cars.length<total?'':'none'}
+ $('#count').textContent=total+' '+t('matches');$('#empty').style.display=total?'none':'block';
+ $('#grid').innerHTML=cars.map(card).join('');
+}
+function card(c){const city=lk.cities.find(x=>x.slug===c.cs||x.name_en===c.city),cat=lk.categories.find(x=>x.slug===c.cc||x.name_en===c.category);
+ return `<div class="card"><div class="img" style="position:relative;overflow:hidden">${esc(c.brand)}${c.image?`<img src="${esc(c.image)}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:''}</div><div class="b"><h3>${esc(c.brand)} ${esc(c.model)}</h3>
+ <div class="meta">${c.flag||''} ${esc(c.country||'')} · ${c.year} · ${cat?esc(nm(cat)):''}</div><div class="meta">${city?esc(nm(city)):''} · ${Number(c.mileage).toLocaleString()} km · ${c.seats} ${t('seats')}</div>
+ <div class="price">${sar(c.daily_price)} ${t('day')}</div><div class="row"><span class="tag">${t('avail')}</span></div>
+ <div class="row" style="margin-top:10px"><button class="sm" data-book="${c.id}">${t('details')}</button><button class="ghost sm" data-det="${c.id}">${t('view2')}</button><button class="ghost sm" data-cmp="${c.id}">${cmp.includes(c.id)?'✓ ':''}⇄</button><button class="ghost sm" data-fav="${c.id}">${favs.includes(c.id)?'♥':'♡'}</button></div></div></div>`}
+let cmp=JSON.parse(localStorage.cmp||'[]'),cache={};
+async function detail(id){if(demo)return DEMO.cars.find(c=>c.id===id);return cache[id]||(cache[id]=await api('/cars/'+id))}
+function cal(c){const bl=[...(c.booked||[]),...(c.blocks||[])],bad=d=>bl.some(r=>d>=r.start_date&&d<=r.end_date),now=new Date();let h='';
+ for(let m=0;m<2;m++){const f=new Date(now.getFullYear(),now.getMonth()+m,1),n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
+  h+=`<div><b>${f.toLocaleDateString(lang==='ar'?'ar-SA':'en-US',{month:'long',year:'numeric'})}</b><div class="cal">`+'<span style="background:none"></span>'.repeat(f.getDay())+Array.from({length:n},(_,i)=>{const d=`${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`;return `<span class="${bad(d)?'x':''}">${i+1}</span>`}).join('')+'</div></div>'}return h}
+async function openDetail(id){const c=await detail(id),dlg=$('#dlg');dlg.classList.remove('wide');
+ const feats=Array.isArray(c.features)?c.features:[];
+ dlg.innerHTML=`<h2>${esc(c.brand)} ${esc(c.model)}</h2><div class="meta">${c.flag||''} ${esc(c.country||'')} · ${c.year}</div><div class="img" style="margin:10px 0">${esc(c.brand)}</div>
+ <div class="meta">${t('fDay')}: ${sar(c.daily_price)} · ${t('fWeek')}: ${sar(c.weekly_price||c.daily_price*7)} · ${t('fMonth')}: ${sar(c.monthly_price||c.daily_price*30)}</div>
+ <p class="meta">${t('fKm')}: ${Number(c.mileage).toLocaleString()} km · ${c.horsepower||'-'} ${t('fHp')} · ${esc(c.transmission||t('auto'))} · ${esc(c.fuel||'')} · ${c.seats} ${t('seats')}</p>
+ <p>${esc(lang==='ar'?c.desc_ar:c.desc_en)||''}</p>${feats.length?'<div class="row">'+feats.map(f=>`<span class="tag">${esc(f)}</span>`).join('')+'</div>':''}
+ <h3 style="margin-top:12px">${t('pickup')} / ${t('ret')}</h3><div class="meta">${t('legend')}</div>${cal(c)}
+ <div class="row"><button id="dB">${t('details')}</button><button class="ghost" id="dC">⇄ ${t('compare')}</button><button class="ghost" onclick="$('#dlg').close()">${t('cancel')}</button></div>`;
+ $('#dB').onclick=()=>{dlg.close();if(!cars.find(x=>x.id===id))cars.push(c);openBook(id)};$('#dC').onclick=()=>toggleCmp(id);dlg.showModal()}
+function toggleCmp(id){if(cmp.includes(id))cmp=cmp.filter(x=>x!==id);else if(cmp.length>=3)return toast(t('maxCmp'));else cmp.push(id);localStorage.cmp=JSON.stringify(cmp);renderStatic();$('#grid').innerHTML=cars.map(card).join('')}
+async function openCompare(){const dlg=$('#dlg');if(!cmp.length){toast(t('cmpEmpty'));return}
+ const list=await Promise.all(cmp.map(detail)),rows=[['',c=>`<b>${esc(c.brand)} ${esc(c.model)}</b>`],['fYear',c=>c.year],['fCat',c=>esc(c.category||c.cc)],['fCity',c=>esc(c.city||c.cs)],['fCtry',c=>(c.flag||'')+' '+esc(c.country||'')],['fDay',c=>sar(c.daily_price)],['fWeek',c=>sar(c.weekly_price||c.daily_price*7)],['fMonth',c=>sar(c.monthly_price||c.daily_price*30)],['fKm',c=>Number(c.mileage).toLocaleString()+' km'],['fHp',c=>c.horsepower||'-'],['fEng',c=>esc(c.engine||'-')],['fTr',c=>esc(c.transmission||t('auto'))],['fFuel',c=>esc(c.fuel||'-')],['fSeats',c=>c.seats]];
+ dlg.classList.add('wide');dlg.innerHTML=`<h2>${t('compare')}</h2><div style="overflow-x:auto"><table class="cmp">${rows.map(([k,f])=>`<tr><th>${k?t(k):''}</th>${list.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`).join('')}<tr><th></th>${list.map(c=>`<td><button class="sm" data-cb="${c.id}">${t('details')}</button> <button class="ghost sm" data-cr="${c.id}">${t('remove')}</button></td>`).join('')}</tr></table></div><p><button class="ghost" onclick="$('#dlg').close()">${t('cancel')}</button></p>`;
+ dlg.onclick=e=>{const b=e.target.closest('[data-cb],[data-cr]');if(!b)return;if(b.dataset.cb){dlg.close();if(!cars.find(x=>x.id==b.dataset.cb))cars.push(list.find(x=>x.id==b.dataset.cb));openBook(+b.dataset.cb)}else{toggleCmp(+b.dataset.cr);dlg.close();openCompare()}};dlg.showModal()}
+$('#cmpBtn').onclick=openCompare;$('#accBtn').onclick=()=>location.href='account.html';
+function cost(c,days){const m=Math.floor(days/30),w=Math.floor(days%30/7),d=days%30%7;return m*(c.monthly_price||c.daily_price*30)+w*(c.weekly_price||c.daily_price*7)+d*c.daily_price}
+function openBook(id){const c=cars.find(x=>x.id===id)||DEMO.cars.find(x=>x.id===id),dlg=$('#dlg'),today=new Date().toISOString().slice(0,10);
+ dlg.innerHTML=`<h2>${esc(c.brand)} ${esc(c.model)}</h2><div class="f">
+ <div><label>${t('pickup')}</label><input type="date" id="bS" min="${today}" value="${$('#hFrom').value}"></div>
+ <div><label>${t('ret')}</label><input type="date" id="bE" min="${today}" value="${$('#hTo').value}"></div>
+ <div><label>${t('pkg')}</label><select id="bP"><option value="">${t('none')}</option>${(lk.packages||[]).map(p=>`<option value="${p.id}" data-p="${p.price}">${esc(nm(p))} (${sar(p.price)})</option>`).join('')}</select></div>
+ <div id="bO"></div><div><label>${t('svc')}</label>${(lk.services||[]).map(s=>`<label style="color:inherit"><input type="checkbox" style="width:auto" class="bSv" value="${s.id}" data-p="${s.price}"> ${esc(nm(s))} (${sar(s.price)})</label>`).join('')}</div>
+ <div><label>${t('promo')}</label><input id="bC"></div><div><label>${t('msg')}</label><input id="bM" maxlength="300"></div>
+ <div class="sum" id="bSum"></div><div class="err" id="bErr"></div>
+ <div class="row"><button id="bGo">${t('submit')}</button><button class="ghost" onclick="$('#dlg').close()">${t('cancel')}</button></div></div>`;
+ const calc=()=>{const s=$('#bS').value,e=$('#bE').value,days=s&&e?Math.round((new Date(e)-new Date(s))/864e5)+1:0;
+  if(days<1){$('#bSum').innerHTML=t('pickDates');return null}
+  const sub=cost(c,days),ex=(+($('#bP').selectedOptions[0].dataset.p||0))+[...document.querySelectorAll('.bSv:checked,.bOp:checked')].reduce((a,x)=>a+ +x.dataset.p,0),vat=(sub+ex)*.15;
+  $('#bSum').innerHTML=`<div><span>${t('days')}</span><span>${days}</span></div><div><span>${t('rental')}</span><span>${sar(sub)}</span></div><div><span>${t('extras')}</span><span>${sar(ex)}</span></div><div><span>${t('vat')}</span><span>${sar(vat)}</span></div><div class="tot"><span>${t('total')}</span><span>${sar(sub+ex+vat)}</span></div><div class="meta">${t('promo')}: server</div>`;return days};
+ $('#bP').onchange=()=>{const pid=+$('#bP').value,os=(lk.options||[]).filter(o=>o.package_id===pid);$('#bO').innerHTML=['color','flower','ribbon','decor'].map(k=>{const a=os.filter(o=>o.kind===k);return a.length?`<label style="color:#9a7b3f">${t('k_'+k)}</label>`+a.map(o=>`<label style="color:inherit"><input type="checkbox" style="width:auto" class="bOp" value="${o.id}" data-p="${o.price}"> ${esc(nm(o))} (${sar(o.price)})</label>`).join(''):''}).join('');calc()};
+ dlg.oninput=calc;calc();
+ $('#bGo').onclick=async()=>{if(!calc())return;if(demo){$('#bErr').textContent=t('demoOnly');return}const bk=cache[c.id]?[...(cache[c.id].booked||[]),...(cache[c.id].blocks||[])]:[];if(bk.some(r=>$('#bS').value<=r.end_date&&$('#bE').value>=r.start_date)){$('#bErr').textContent=t('unavail');return}
+  if(!tok){dlg.close();return openAuth()}
+  try{const r=await api('/bookings',{method:'POST',body:JSON.stringify({car_id:c.id,start_date:$('#bS').value,end_date:$('#bE').value,package_id:$('#bP').value||undefined,service_ids:[...document.querySelectorAll('.bSv:checked')].map(x=>+x.value),option_ids:[...document.querySelectorAll('.bOp:checked')].map(x=>+x.value),promo_code:$('#bC').value||undefined,custom_message:$('#bM').value})});
+   dlg.close();toast(t('okBook')+' '+r.ref+' — '+sar(r.total))}catch(e){$('#bErr').textContent=e.message}};
+ dlg.showModal()}
+function openAuth(){const dlg=$('#dlg');let reg=false;
+ const draw=()=>{dlg.innerHTML=`<h2>${reg?t('register'):t('login')}</h2><div class="f">${reg?`<input id="aN" placeholder="${t('name')}"><input id="aP" placeholder="${t('phone')}">`:''}<input id="aE" type="email" placeholder="${t('email')}"><input id="aW" type="password" placeholder="${t('pass')}"><div class="err" id="aErr"></div>
+  <div class="row"><button id="aGo">${reg?t('register'):t('login')}</button><button class="ghost" id="aSw">${reg?t('login'):t('register')}</button></div></div>`;
+  $('#aSw').onclick=()=>{reg=!reg;draw()};
+  $('#aGo').onclick=async()=>{try{const b={email:$('#aE').value,password:$('#aW').value};if(reg){b.full_name=$('#aN').value;b.phone=$('#aP').value}
+   const d=await api('/auth/'+(reg?'register':'login'),{method:'POST',body:JSON.stringify(b)});tok=d.token;userName=d.user?d.user.full_name.split(' ')[0]:b.full_name.split(' ')[0];
+   localStorage.tok=tok;localStorage.un=userName;dlg.close();renderStatic()}catch(e){$('#aErr').textContent=e.message}}};
+ if(demo){toast(t('demoOnly'));return}draw();dlg.showModal()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-book],[data-fav],[data-city],[data-det],[data-cmp],[data-cat],[data-occ]');if(!g)return;
+ if(g.dataset.cat){$('#fCat').value=g.dataset.cat;load().then(()=>$('#cars').scrollIntoView({behavior:'smooth'}))}if(g.dataset.occ){$('#cars').scrollIntoView({behavior:'smooth'});toast(t('occHint'))}if(g.dataset.book)openBook(+g.dataset.book);if(g.dataset.det)openDetail(+g.dataset.det);if(g.dataset.cmp)toggleCmp(+g.dataset.cmp);
+ if(g.dataset.fav){const id=+g.dataset.fav;const had=favs.includes(id);favs=had?favs.filter(x=>x!==id):[...favs,id];if(tok&&!demo)api('/favorites/'+id,{method:had?'DELETE':'POST'}).catch(()=>{});localStorage.favs=JSON.stringify(favs);renderStatic();$('#grid').innerHTML=cars.map(card).join('')}
+ if(g.dataset.city){$('#fCity').value=g.dataset.city;load().then(()=>$('#cars').scrollIntoView({behavior:'smooth'}))}});
+$('#langBtn').onclick=()=>{lang=lang==='en'?'ar':'en';localStorage.lang=lang;renderStatic();$('#grid').innerHTML=cars.map(card).join('');$('#count').textContent=total+' '+t('matches')};
+$('#authBtn').onclick=()=>{if(tok){tok='';userName='';localStorage.removeItem('tok');renderStatic()}else openAuth()};
+$('#favBtn').onclick=()=>{cars=favs.length?[...cars.filter(c=>favs.includes(c.id))]:[];total=cars.length;$('#grid').innerHTML=cars.map(card).join('');$('#count').textContent=favs.length?total+' '+t('favs'):t('noFav');$('#more').style.display='none';$('#cars').scrollIntoView({behavior:'smooth'})};
+$('#hGo').onclick=()=>{$('#fCity').value=$('#hCity').value;$('#fCat').value=$('#hCat').value;load().then(()=>$('#cars').scrollIntoView({behavior:'smooth'})).catch(e=>toast(e.message))};
+$('#more').onclick=()=>{page++;load(false)};$('#fClear').onclick=()=>{['fQ','fCity','fCat','fBrand','fMax','fSort','hFrom','hTo'].forEach(i=>$('#'+i).value='');load()};
+['fQ','fCity','fCat','fBrand','fMax','fSort'].forEach(i=>$('#'+i).addEventListener('change',()=>load()));
+['hFrom','hTo'].forEach(i=>{$('#'+i).min=new Date().toISOString().slice(0,10)});
+for(const [id,path] of [['cf','/contact'],['nf','/newsletter']])$('#'+id).onsubmit=async e=>{e.preventDefault();if(demo)return toast(t('demoOnly'));try{await api(path,{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});e.target.reset();toast(t('sent'))}catch(x){toast(x.message)}};
+function applyHash(){const h=new URLSearchParams(location.hash.slice(1));if(h.get('city'))$('#fCity').value=h.get('city');if(h.get('category'))$('#fCat').value=h.get('category');if(h.get('brand'))$('#fBrand').value=h.get('brand')}
+$('#audiBtn').onclick=()=>{$('#fBrand').value='Audi';load().then(()=>$('#cars').scrollIntoView({behavior:'smooth'}))};
+async function loadReviews(){let r=[];try{if(!demo)r=await api('/reviews')}catch{}$('#revGrid').innerHTML=r.length?r.map(x=>`<div class="card"><div class="price">${'★'.repeat(x.rating)}${'☆'.repeat(5-x.rating)}</div><p>${esc(x.body)}</p><div class="meta">${esc(x.name)} · ${esc(x.model)} · ${esc(x.city)} · ${String(x.created_at).slice(0,10)}</div></div>`).join(''):`<p class="sub">${t('noReviews')}</p>`}
+addEventListener('hashchange',()=>{applyHash();load()});
+(async()=>{try{lk=await api('/lookups')}catch{demo=true;lk=DEMO}renderStatic();applyHash();try{await load()}catch{demo=true;lk=DEMO;renderStatic();await load()}loadReviews();const mc=location.hash.match(/car=(\d+)/);if(mc)openDetail(+mc[1])})();
+</script></body></html>
